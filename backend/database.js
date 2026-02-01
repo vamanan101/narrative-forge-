@@ -21,7 +21,8 @@ if (!fs.existsSync(DATA_DIR)) {
 const defaultDb = {
     brands: {},
     stories: {},
-    templates: {}
+    templates: {},
+    users: {}
 };
 
 // Load or initialize database
@@ -29,7 +30,14 @@ function loadDatabase() {
     try {
         if (fs.existsSync(DB_FILE)) {
             const data = fs.readFileSync(DB_FILE, 'utf8');
-            return JSON.parse(data);
+            const loaded = JSON.parse(data);
+            // Merge with defaults to ensure all collections exist
+            return {
+                brands: loaded.brands || {},
+                stories: loaded.stories || {},
+                templates: loaded.templates || {},
+                users: loaded.users || {}
+            };
         }
     } catch (error) {
         console.error('Error loading database, starting fresh:', error.message);
@@ -326,6 +334,76 @@ const Database = {
         }
     },
 
+    // Users
+    users: {
+        getAll() {
+            return Object.values(db.users).map(user => ({
+                ...user,
+                passwordHash: undefined // Never expose password hash
+            })).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        },
+
+        getById(id) {
+            const user = db.users[id];
+            if (!user) return null;
+            return { ...user, passwordHash: undefined };
+        },
+
+        getByIdWithPassword(id) {
+            return db.users[id] || null;
+        },
+
+        getByUsername(username) {
+            return Object.values(db.users).find(
+                u => u.username.toLowerCase() === username.toLowerCase()
+            ) || null;
+        },
+
+        getByEmail(email) {
+            return Object.values(db.users).find(
+                u => u.email.toLowerCase() === email.toLowerCase()
+            ) || null;
+        },
+
+        create(data) {
+            const user = {
+                id: uuidv4(),
+                username: data.username,
+                email: data.email,
+                passwordHash: data.passwordHash,
+                displayName: data.displayName || data.username,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString()
+            };
+            db.users[user.id] = user;
+            scheduleSave();
+            return { ...user, passwordHash: undefined };
+        },
+
+        update(id, data) {
+            const existing = db.users[id];
+            if (!existing) return null;
+
+            const updated = {
+                ...existing,
+                displayName: data.displayName !== undefined ? data.displayName : existing.displayName,
+                email: data.email !== undefined ? data.email : existing.email,
+                passwordHash: data.passwordHash !== undefined ? data.passwordHash : existing.passwordHash,
+                updated_at: new Date().toISOString()
+            };
+            db.users[id] = updated;
+            scheduleSave();
+            return { ...updated, passwordHash: undefined };
+        },
+
+        delete(id) {
+            if (!db.users[id]) return false;
+            delete db.users[id];
+            scheduleSave();
+            return true;
+        }
+    },
+
     // Backup functionality
     backup() {
         const backupPath = path.join(DATA_DIR, `backup_${Date.now()}.json`);
@@ -338,7 +416,8 @@ const Database = {
         return {
             brands: Object.keys(db.brands).length,
             stories: Object.keys(db.stories).length,
-            templates: Object.keys(db.templates).length
+            templates: Object.keys(db.templates).length,
+            users: Object.keys(db.users).length
         };
     }
 };

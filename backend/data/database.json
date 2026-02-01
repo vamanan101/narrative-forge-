@@ -1,6 +1,33 @@
 {
   "brands": {},
-  "stories": {},
+  "stories": {
+    "6be03ea8-d3a5-4c59-93c8-b18f25f87510": {
+      "id": "6be03ea8-d3a5-4c59-93c8-b18f25f87510",
+      "brand_id": null,
+      "title": "The sunscreen Story: How We're Redefining healthcare",
+      "content": "## The Beginning\n\nAs markets continue to evolve, every results-oriented journey begins with a single question. For sunscreen, that question was simple yet profound: \"valuable trust worthy products\"\n\nIn an industry facing administrative burden, we saw not obstacles, but opportunities. We believed there had to be a better way—a way to maximize meaningful change through interoperable systems and create lasting impact.\n\n## Our Mission\n\nvaluable trust worthy products\n\nFurthermore, our values aren't just words on a wall. They're the principles that guide everything we do:\n\n**sulphate and paraben free products**\n\n## Who We Serve\n\nWe're here for customers of the brand. We understand their challenges, their aspirations, and their dreams. Every feature we build, every service we offer, is designed with them in mind.\n\n## What Makes Us Different\n\nskin friendly\n\n\n**trust it wear it**\n\n## Join Our Journey\n\nThe sunscreen story isn't just ours to tell—it's a story we're writing together with everyone who believes in our vision. trustable products\n\n*This is just the beginning. The best chapters are yet to be written.*",
+      "story_type": "brand-origin",
+      "narrative_elements": "{\"hook\":\"As markets continue to evolve\",\"challenge\":\"administrative burden\",\"solution\":\"interoperable systems\",\"mission\":\"valuable trust worthy products\",\"values\":\"sulphate and paraben free products\",\"outcome\":\"greater access\"}",
+      "tone": "professional",
+      "word_count": 174,
+      "is_published": false,
+      "created_at": "2026-02-01T04:38:14.143Z",
+      "updated_at": "2026-02-01T04:38:14.143Z"
+    },
+    "0d8c0de8-e45e-4317-b41b-bd3066f17e5b": {
+      "id": "0d8c0de8-e45e-4317-b41b-bd3066f17e5b",
+      "brand_id": null,
+      "title": "The sunscreen Story: How We're Redefining healthcare",
+      "content": "## The Beginning\n\nIn an era of digital transformation, every forward-thinking journey begins with a single question. For sunscreen, that question was simple yet profound: \"valuable trust worthy products\"\n\nIn an industry facing patient care gaps, we saw not obstacles, but opportunities. We believed there had to be a better way—a way to optimize meaningful change through telehealth platforms and create lasting impact.\n\n## Our Mission\n\nvaluable trust worthy products\n\nWhat's more, our values aren't just words on a wall. They're the principles that guide everything we do:\n\n**sulphate and paraben free products**\n\n## Who We Serve\n\nWe're here for customers of the brand. We understand their challenges, their aspirations, and their dreams. Every feature we build, every service we offer, is designed with them in mind.\n\n## What Makes Us Different\n\nskin friendly\n\n\n**trust it wear it**\n\n## Join Our Journey\n\nThe sunscreen story isn't just ours to tell—it's a story we're writing together with everyone who believes in our vision. trustable products\n\n*This is just the beginning. The best chapters are yet to be written.*",
+      "story_type": "brand-origin",
+      "narrative_elements": "{\"hook\":\"In an era of digital transformation\",\"challenge\":\"patient care gaps\",\"solution\":\"telehealth platforms\",\"mission\":\"valuable trust worthy products\",\"values\":\"sulphate and paraben free products\",\"outcome\":\"healthier communities\"}",
+      "tone": "professional",
+      "word_count": 177,
+      "is_published": false,
+      "created_at": "2026-02-01T04:38:29.530Z",
+      "updated_at": "2026-02-01T04:38:29.530Z"
+    }
+  },
   "templates": {
     "brand-origin": {
       "id": "brand-origin",
@@ -202,6 +229,17 @@
         "customerStories"
       ],
       "created_at": "2026-02-01T04:16:32.537Z"
+    }
+  },
+  "users": {
+    "04c83f41-a43c-4b29-af68-482df2015576": {
+      "id": "04c83f41-a43c-4b29-af68-482df2015576",
+      "username": "testuser2",
+      "email": "test2@example.com",
+      "passwordHash": "$2a$10$xWiCdQxGTl7C97QsWFn11eSmR4WuX5OHQlzHXA/mOLOm40x/j2P5O",
+      "displayName": "testuser2",
+      "created_at": "2026-02-01T12:14:22.202Z",
+      "updated_at": "2026-02-01T12:14:22.202Z"
     }
   }
 }

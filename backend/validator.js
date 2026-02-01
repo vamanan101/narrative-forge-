@@ -209,10 +209,77 @@ function formatValidationError(errors) {
     };
 }
 
+/**
+ * Validate user registration data
+ */
+function validateUser(data) {
+    const errors = [];
+
+    // Username validation
+    if (!data.username) {
+        errors.push({ field: 'username', message: 'Username is required' });
+    } else if (typeof data.username !== 'string') {
+        errors.push({ field: 'username', message: 'Username must be a string' });
+    } else if (data.username.length < 3) {
+        errors.push({ field: 'username', message: 'Username must be at least 3 characters' });
+    } else if (data.username.length > 30) {
+        errors.push({ field: 'username', message: 'Username must be less than 30 characters' });
+    } else if (!/^[a-zA-Z0-9_]+$/.test(data.username)) {
+        errors.push({ field: 'username', message: 'Username can only contain letters, numbers, and underscores' });
+    }
+
+    // Email validation
+    if (!data.email) {
+        errors.push({ field: 'email', message: 'Email is required' });
+    } else if (typeof data.email !== 'string') {
+        errors.push({ field: 'email', message: 'Email must be a string' });
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        errors.push({ field: 'email', message: 'Please enter a valid email address' });
+    }
+
+    // Password validation
+    if (!data.password) {
+        errors.push({ field: 'password', message: 'Password is required' });
+    } else if (typeof data.password !== 'string') {
+        errors.push({ field: 'password', message: 'Password must be a string' });
+    } else if (data.password.length < 6) {
+        errors.push({ field: 'password', message: 'Password must be at least 6 characters' });
+    } else if (data.password.length > 100) {
+        errors.push({ field: 'password', message: 'Password must be less than 100 characters' });
+    }
+
+    return {
+        valid: errors.length === 0,
+        errors
+    };
+}
+
+/**
+ * Validate login data
+ */
+function validateLogin(data) {
+    const errors = [];
+
+    if (!data.username) {
+        errors.push({ field: 'username', message: 'Username is required' });
+    }
+
+    if (!data.password) {
+        errors.push({ field: 'password', message: 'Password is required' });
+    }
+
+    return {
+        valid: errors.length === 0,
+        errors
+    };
+}
+
 module.exports = {
     validateBrand,
     validateStoryGeneration,
     validateStoryUpdate,
+    validateUser,
+    validateLogin,
     formatValidationError,
     sanitizeInput,
     ALLOWED_STORY_TYPES,

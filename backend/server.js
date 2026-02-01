@@ -1,14 +1,30 @@
 const express = require('express');
 const cors = require('cors');
+const session = require('express-session');
 const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: true,
+    credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Session middleware
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'narrative-forge-secret-key-change-in-production',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
+        httpOnly: true,
+        maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    }
+}));
 
 // Serve static files from frontend
 app.use(express.static(path.join(__dirname, '../frontend')));
@@ -22,11 +38,13 @@ app.use((req, res, next) => {
 });
 
 // API Routes
+const authRouter = require('./routes/auth');
 const brandsRouter = require('./routes/brands');
 const storiesRouter = require('./routes/stories');
 const templatesRouter = require('./routes/templates');
 const exportRouter = require('./routes/export');
 
+app.use('/api/auth', authRouter);
 app.use('/api/brands', brandsRouter);
 app.use('/api/stories', storiesRouter);
 app.use('/api/templates', templatesRouter);
