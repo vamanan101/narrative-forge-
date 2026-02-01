@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database');
 const storyGenerator = require('../storyGenerator');
+const { validateStoryGeneration, validateStoryUpdate, formatValidationError } = require('../validator');
 
 // Get all stories
 router.get('/', (req, res) => {

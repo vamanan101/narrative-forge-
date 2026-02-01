@@ -13,14 +13,24 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files from frontend
 app.use(express.static(path.join(__dirname, '../frontend')));
 
+// Request logging (simple)
+app.use((req, res, next) => {
+    if (req.path.startsWith('/api')) {
+        console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
+    }
+    next();
+});
+
 // API Routes
 const brandsRouter = require('./routes/brands');
 const storiesRouter = require('./routes/stories');
 const templatesRouter = require('./routes/templates');
+const exportRouter = require('./routes/export');
 
 app.use('/api/brands', brandsRouter);
 app.use('/api/stories', storiesRouter);
 app.use('/api/templates', templatesRouter);
+app.use('/api/export', exportRouter);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

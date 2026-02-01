@@ -1,66 +1,322 @@
 const { v4: uuidv4 } = require('uuid');
 
 /**
- * NarrativeForge Story Generator Engine
+ * NarrativeForge Story Generator Engine (Enhanced)
  * Generates compelling brand stories using narrative architecture principles
+ * with expanded vocabulary and more industry contexts for greater variety
  */
 class StoryGenerator {
     constructor() {
+        // Expanded tone styles with 3x more vocabulary
         this.toneStyles = {
             professional: {
-                adjectives: ['innovative', 'strategic', 'transformative', 'impactful', 'forward-thinking'],
-                verbs: ['deliver', 'achieve', 'transform', 'empower', 'drive'],
-                connectors: ['Furthermore', 'Additionally', 'Moreover', 'Consequently', 'As a result']
+                adjectives: [
+                    'innovative', 'strategic', 'transformative', 'impactful', 'forward-thinking',
+                    'dynamic', 'sophisticated', 'comprehensive', 'scalable', 'sustainable',
+                    'cutting-edge', 'data-driven', 'results-oriented', 'industry-leading', 'enterprise-grade'
+                ],
+                verbs: [
+                    'deliver', 'achieve', 'transform', 'empower', 'drive',
+                    'accelerate', 'optimize', 'streamline', 'implement', 'execute',
+                    'leverage', 'integrate', 'scale', 'enhance', 'maximize'
+                ],
+                connectors: [
+                    'Furthermore', 'Additionally', 'Moreover', 'Consequently', 'As a result',
+                    'Building on this', 'In addition', 'What\'s more', 'Importantly', 'Significantly',
+                    'This enables', 'This allows', 'Through this approach', 'By doing so', 'With this foundation'
+                ],
+                openings: [
+                    'In today\'s competitive landscape',
+                    'As markets continue to evolve',
+                    'With increasing demands for excellence',
+                    'In an era of digital transformation',
+                    'As organizations seek greater value'
+                ]
             },
             casual: {
-                adjectives: ['amazing', 'incredible', 'awesome', 'game-changing', 'exciting'],
-                verbs: ['create', 'build', 'make', 'help', 'bring'],
-                connectors: ['Plus', 'And', 'Also', 'So', 'That\'s why']
+                adjectives: [
+                    'amazing', 'incredible', 'awesome', 'game-changing', 'exciting',
+                    'cool', 'fresh', 'bold', 'fun', 'friendly',
+                    'simple', 'smart', 'real', 'honest', 'genuine'
+                ],
+                verbs: [
+                    'create', 'build', 'make', 'help', 'bring',
+                    'share', 'connect', 'grow', 'learn', 'discover',
+                    'spark', 'fuel', 'boost', 'unlock', 'level up'
+                ],
+                connectors: [
+                    'Plus', 'And', 'Also', 'So', 'That\'s why',
+                    'Here\'s the thing', 'Best part?', 'Oh, and', 'But wait', 'Get this',
+                    'The cool part is', 'What we love is', 'Even better', 'Here\'s what happened', 'Long story short'
+                ],
+                openings: [
+                    'Let\'s be real',
+                    'Here\'s the deal',
+                    'You know what\'s frustrating?',
+                    'Ever wonder why',
+                    'We get it'
+                ]
             },
             inspirational: {
-                adjectives: ['visionary', 'revolutionary', 'groundbreaking', 'pioneering', 'bold'],
-                verbs: ['ignite', 'inspire', 'revolutionize', 'elevate', 'champion'],
-                connectors: ['Imagine', 'Together', 'Beyond that', 'With purpose', 'Driven by passion']
+                adjectives: [
+                    'visionary', 'revolutionary', 'groundbreaking', 'pioneering', 'bold',
+                    'extraordinary', 'limitless', 'unstoppable', 'fearless', 'transformational',
+                    'paradigm-shifting', 'world-changing', 'boundary-breaking', 'awe-inspiring', 'magnificent'
+                ],
+                verbs: [
+                    'ignite', 'inspire', 'revolutionize', 'elevate', 'champion',
+                    'reimagine', 'transcend', 'unleash', 'awaken', 'illuminate',
+                    'catalyze', 'galvanize', 'propel', 'embolden', 'uplift'
+                ],
+                connectors: [
+                    'Imagine', 'Together', 'Beyond that', 'With purpose', 'Driven by passion',
+                    'With unwavering commitment', 'United by vision', 'Fueled by dreams', 'Guided by purpose', 'Empowered by belief',
+                    'Through collective action', 'With hearts aligned', 'Standing together', 'Rising above', 'Breaking through'
+                ],
+                openings: [
+                    'Dare to dream bigger',
+                    'The future belongs to the bold',
+                    'Every great journey begins with a single step',
+                    'What if we told you',
+                    'In the pursuit of greatness'
+                ]
             },
             storytelling: {
-                adjectives: ['remarkable', 'extraordinary', 'authentic', 'meaningful', 'purposeful'],
-                verbs: ['began', 'discovered', 'journeyed', 'realized', 'embraced'],
-                connectors: ['And then', 'This led to', 'From there', 'Along the way', 'In that moment']
+                adjectives: [
+                    'remarkable', 'extraordinary', 'authentic', 'meaningful', 'purposeful',
+                    'compelling', 'unforgettable', 'heartfelt', 'genuine', 'profound',
+                    'captivating', 'enduring', 'timeless', 'treasured', 'cherished'
+                ],
+                verbs: [
+                    'began', 'discovered', 'journeyed', 'realized', 'embraced',
+                    'unfolded', 'emerged', 'evolved', 'blossomed', 'flourished',
+                    'awakened', 'uncovered', 'witnessed', 'experienced', 'transformed'
+                ],
+                connectors: [
+                    'And then', 'This led to', 'From there', 'Along the way', 'In that moment',
+                    'As fate would have it', 'Little did we know', 'What happened next', 'The turning point came', 'Everything changed when',
+                    'Looking back', 'Fast forward to today', 'The rest, as they say', 'And so began', 'This spark ignited'
+                ],
+                openings: [
+                    'Every story has a beginning',
+                    'It all started with a simple idea',
+                    'Picture this',
+                    'Once upon a time in business',
+                    'Before we tell you who we are'
+                ]
             }
         };
 
+        // Expanded industry contexts (10 industries)
         this.industryContexts = {
             technology: {
-                challenges: ['digital transformation', 'innovation gaps', 'scalability issues', 'user experience friction'],
-                solutions: ['cutting-edge solutions', 'seamless integration', 'intelligent automation', 'intuitive platforms'],
-                outcomes: ['increased efficiency', 'enhanced productivity', 'digital excellence', 'competitive advantage']
+                challenges: [
+                    'digital transformation hurdles', 'innovation gaps', 'scalability bottlenecks',
+                    'user experience friction', 'legacy system limitations', 'security vulnerabilities',
+                    'integration complexity', 'talent shortages', 'rapid obsolescence'
+                ],
+                solutions: [
+                    'cutting-edge platforms', 'seamless integration', 'intelligent automation',
+                    'intuitive interfaces', 'cloud-native architecture', 'AI-powered insights',
+                    'agile methodologies', 'DevOps excellence', 'zero-trust security'
+                ],
+                outcomes: [
+                    'increased efficiency', 'enhanced productivity', 'digital excellence',
+                    'competitive advantage', 'faster time-to-market', 'reduced operational costs',
+                    'improved user satisfaction', 'scalable growth', 'innovation leadership'
+                ]
             },
             healthcare: {
-                challenges: ['patient care gaps', 'accessibility barriers', 'administrative burden', 'treatment delays'],
-                solutions: ['patient-centered care', 'accessible solutions', 'streamlined processes', 'timely interventions'],
-                outcomes: ['improved outcomes', 'better patient experience', 'healthier communities', 'lives transformed']
+                challenges: [
+                    'patient care gaps', 'accessibility barriers', 'administrative burden',
+                    'treatment delays', 'data silos', 'regulatory compliance',
+                    'care coordination issues', 'rising costs', 'provider burnout'
+                ],
+                solutions: [
+                    'patient-centered care', 'telehealth platforms', 'streamlined workflows',
+                    'interoperable systems', 'predictive analytics', 'care coordination tools',
+                    'automated compliance', 'value-based models', 'wellness programs'
+                ],
+                outcomes: [
+                    'improved patient outcomes', 'better care experience', 'healthier communities',
+                    'reduced readmissions', 'greater access', 'lower costs',
+                    'enhanced provider satisfaction', 'faster diagnoses', 'preventive care success'
+                ]
             },
             finance: {
-                challenges: ['financial complexity', 'security concerns', 'market volatility', 'trust deficits'],
-                solutions: ['simplified processes', 'robust security', 'strategic guidance', 'transparent practices'],
-                outcomes: ['financial confidence', 'wealth growth', 'peace of mind', 'lasting prosperity']
+                challenges: [
+                    'financial complexity', 'security concerns', 'market volatility',
+                    'trust deficits', 'regulatory pressure', 'fraud risks',
+                    'customer expectations', 'legacy infrastructure', 'digital disruption'
+                ],
+                solutions: [
+                    'simplified processes', 'robust security', 'strategic guidance',
+                    'transparent practices', 'real-time insights', 'fraud detection',
+                    'personalized services', 'digital platforms', 'automated compliance'
+                ],
+                outcomes: [
+                    'financial confidence', 'wealth growth', 'peace of mind',
+                    'lasting prosperity', 'trusted relationships', 'regulatory compliance',
+                    'customer loyalty', 'operational efficiency', 'market leadership'
+                ]
             },
             retail: {
-                challenges: ['customer expectations', 'market competition', 'inventory challenges', 'brand differentiation'],
-                solutions: ['personalized experiences', 'unique offerings', 'smart operations', 'authentic connections'],
-                outcomes: ['customer loyalty', 'market leadership', 'brand love', 'sustainable growth']
+                challenges: [
+                    'customer expectations', 'market competition', 'inventory challenges',
+                    'brand differentiation', 'omnichannel complexity', 'supply chain disruption',
+                    'price sensitivity', 'customer retention', 'seasonal fluctuations'
+                ],
+                solutions: [
+                    'personalized experiences', 'unique offerings', 'smart inventory',
+                    'authentic connections', 'unified commerce', 'supply chain visibility',
+                    'dynamic pricing', 'loyalty programs', 'demand forecasting'
+                ],
+                outcomes: [
+                    'customer loyalty', 'market leadership', 'brand love',
+                    'sustainable growth', 'higher margins', 'reduced waste',
+                    'seamless shopping', 'repeat purchases', 'viral advocacy'
+                ]
             },
             education: {
-                challenges: ['learning gaps', 'engagement issues', 'accessibility barriers', 'outdated methods'],
-                solutions: ['innovative learning', 'engaging experiences', 'inclusive access', 'modern approaches'],
-                outcomes: ['empowered learners', 'knowledge growth', 'skill mastery', 'brighter futures']
+                challenges: [
+                    'learning gaps', 'engagement issues', 'accessibility barriers',
+                    'outdated methods', 'assessment limitations', 'resource constraints',
+                    'skill mismatches', 'dropout rates', 'digital divide'
+                ],
+                solutions: [
+                    'innovative learning', 'engaging experiences', 'inclusive access',
+                    'modern approaches', 'adaptive assessment', 'resource optimization',
+                    'skill-based curriculum', 'support systems', 'digital equity'
+                ],
+                outcomes: [
+                    'empowered learners', 'knowledge growth', 'skill mastery',
+                    'brighter futures', 'improved retention', 'career readiness',
+                    'lifelong learning', 'educational equity', 'community impact'
+                ]
+            },
+            manufacturing: {
+                challenges: [
+                    'production inefficiency', 'quality control issues', 'supply chain disruptions',
+                    'equipment downtime', 'labor shortages', 'sustainability pressures',
+                    'cost management', 'safety concerns', 'demand variability'
+                ],
+                solutions: [
+                    'smart automation', 'predictive maintenance', 'resilient supply chains',
+                    'IoT integration', 'workforce development', 'sustainable practices',
+                    'lean manufacturing', 'safety systems', 'demand planning'
+                ],
+                outcomes: [
+                    'operational excellence', 'zero defects', 'supply resilience',
+                    'maximum uptime', 'skilled workforce', 'environmental leadership',
+                    'cost optimization', 'safety excellence', 'market responsiveness'
+                ]
+            },
+            hospitality: {
+                challenges: [
+                    'guest expectations', 'staff turnover', 'seasonal demands',
+                    'online reputation', 'operational efficiency', 'personalization at scale',
+                    'health and safety', 'sustainability expectations', 'booking complexity'
+                ],
+                solutions: [
+                    'exceptional experiences', 'employee engagement', 'flexible operations',
+                    'reputation management', 'process automation', 'guest recognition',
+                    'safety protocols', 'eco-friendly practices', 'unified booking'
+                ],
+                outcomes: [
+                    'guest delight', 'employee satisfaction', 'year-round success',
+                    'five-star reviews', 'streamlined operations', 'loyalty and advocacy',
+                    'trusted safety', 'sustainable hospitality', 'revenue growth'
+                ]
+            },
+            nonprofit: {
+                challenges: [
+                    'funding limitations', 'donor engagement', 'impact measurement',
+                    'volunteer management', 'awareness gaps', 'operational constraints',
+                    'mission creep', 'stakeholder alignment', 'sustainable growth'
+                ],
+                solutions: [
+                    'diversified funding', 'donor relationships', 'impact frameworks',
+                    'volunteer platforms', 'storytelling campaigns', 'lean operations',
+                    'focused mission', 'stakeholder engagement', 'scalable programs'
+                ],
+                outcomes: [
+                    'expanded impact', 'donor loyalty', 'measurable change',
+                    'volunteer dedication', 'community awareness', 'efficient operations',
+                    'mission achievement', 'unified action', 'lasting transformation'
+                ]
+            },
+            realestate: {
+                challenges: [
+                    'market volatility', 'buyer expectations', 'property visibility',
+                    'transaction complexity', 'trust building', 'competitive pressure',
+                    'regulatory requirements', 'virtual viewing needs', 'lead generation'
+                ],
+                solutions: [
+                    'market intelligence', 'personalized matching', 'digital showcasing',
+                    'streamlined transactions', 'transparent processes', 'differentiated service',
+                    'compliance expertise', 'virtual tours', 'targeted marketing'
+                ],
+                outcomes: [
+                    'successful transactions', 'satisfied buyers and sellers', 'property sold faster',
+                    'smooth closings', 'trusted partnerships', 'market leadership',
+                    'compliant operations', 'modern experience', 'quality leads'
+                ]
+            },
+            consulting: {
+                challenges: [
+                    'client acquisition', 'value demonstration', 'project scope creep',
+                    'talent retention', 'knowledge management', 'competitive differentiation',
+                    'pricing pressure', 'delivery consistency', 'scaling expertise'
+                ],
+                solutions: [
+                    'thought leadership', 'measurable outcomes', 'clear methodologies',
+                    'expert development', 'knowledge platforms', 'unique frameworks',
+                    'value-based pricing', 'delivery excellence', 'team leverage'
+                ],
+                outcomes: [
+                    'trusted advisor status', 'proven ROI', 'on-budget delivery',
+                    'expert retention', 'institutional knowledge', 'market positioning',
+                    'premium positioning', 'client satisfaction', 'scalable impact'
+                ]
             },
             default: {
-                challenges: ['market challenges', 'customer needs', 'operational hurdles', 'growth barriers'],
-                solutions: ['innovative solutions', 'customer focus', 'efficient operations', 'strategic growth'],
-                outcomes: ['measurable success', 'satisfied customers', 'sustainable growth', 'market leadership']
+                challenges: [
+                    'market challenges', 'customer needs', 'operational hurdles',
+                    'growth barriers', 'competition pressure', 'resource limitations',
+                    'change management', 'quality consistency', 'innovation gaps'
+                ],
+                solutions: [
+                    'innovative solutions', 'customer focus', 'efficient operations',
+                    'strategic growth', 'competitive advantages', 'resource optimization',
+                    'change leadership', 'quality systems', 'innovation culture'
+                ],
+                outcomes: [
+                    'measurable success', 'satisfied customers', 'sustainable growth',
+                    'market leadership', 'competitive edge', 'optimal performance',
+                    'organizational agility', 'consistent quality', 'continuous innovation'
+                ]
             }
         };
+
+        // Variation seeds for unique story generation
+        this.variationSeed = 0;
+    }
+
+    /**
+     * Get a random element from array with variation
+     */
+    randomFrom(array) {
+        this.variationSeed = (this.variationSeed + 1) % 1000;
+        const index = (Date.now() + this.variationSeed) % array.length;
+        return array[index];
+    }
+
+    /**
+     * Get multiple unique random elements
+     */
+    randomMultiple(array, count) {
+        const shuffled = [...array].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, Math.min(count, array.length));
     }
 
     /**
@@ -69,7 +325,8 @@ class StoryGenerator {
     generateStory(brandData, storyType, options = {}) {
         const tone = options.tone || 'professional';
         const style = this.toneStyles[tone] || this.toneStyles.professional;
-        const industry = this.industryContexts[brandData.industry?.toLowerCase()] || this.industryContexts.default;
+        const industryKey = brandData.industry?.toLowerCase().replace(/\s+/g, '') || 'default';
+        const industry = this.industryContexts[industryKey] || this.industryContexts.default;
 
         let story = {};
 
@@ -106,10 +363,13 @@ class StoryGenerator {
     }
 
     generateBrandOriginStory(brand, style, industry) {
-        const adj = this.randomFrom(style.adjectives);
+        const adj1 = this.randomFrom(style.adjectives);
+        const adj2 = this.randomFrom(style.adjectives.filter(a => a !== adj1));
         const verb = this.randomFrom(style.verbs);
         const connector = this.randomFrom(style.connectors);
+        const opening = this.randomFrom(style.openings);
         const challenge = this.randomFrom(industry.challenges);
+        const solution = this.randomFrom(industry.solutions);
         const outcome = this.randomFrom(industry.outcomes);
 
         const title = `The ${brand.name} Story: How We're Redefining ${brand.industry || 'Excellence'}`;
@@ -117,9 +377,9 @@ class StoryGenerator {
         const content = `
 ## The Beginning
 
-Every ${adj} journey begins with a single question. For ${brand.name}, that question was simple yet profound: ${brand.mission ? `"${brand.mission}"` : '"How can we make a real difference?"'}
+${opening}, every ${adj1} journey begins with a single question. For ${brand.name}, that question was simple yet profound: ${brand.mission ? `"${brand.mission}"` : '"How can we make a real difference?"'}
 
-${brand.foundingStory || `In an industry facing ${challenge}, we saw not obstacles, but opportunities. We believed there had to be a better way—a way to ${verb} meaningful change and create lasting impact.`}
+${brand.foundingStory || `In an industry facing ${challenge}, we saw not obstacles, but opportunities. We believed there had to be a better way—a way to ${verb} meaningful change through ${solution} and create lasting impact.`}
 
 ## Our Mission
 
@@ -131,27 +391,28 @@ ${brand.values ? `**${brand.values}**` : '**Innovation, Integrity, Impact** — 
 
 ## Who We Serve
 
-${brand.targetAudience ? `We're here for ${brand.targetAudience}. We understand their challenges, their aspirations, and their dreams.` : 'We serve those who dare to expect more—individuals and organizations ready to embrace transformation.'}
+${brand.targetAudience ? `We're here for ${brand.targetAudience}. We understand their challenges, their aspirations, and their dreams. Every feature we build, every service we offer, is designed with them in mind.` : 'We serve those who dare to expect more—individuals and organizations ready to embrace transformation and achieve extraordinary results.'}
 
-## Our Promise
+## What Makes Us Different
 
-${brand.uniqueProposition || `What sets us apart? It's our unwavering commitment to ${outcome}. We don't just meet expectations; we redefine them.`}
+${brand.uniqueProposition || `What sets us apart? It's our ${adj2} commitment to ${outcome}. We don't just meet expectations; we redefine them through ${solution}.`}
 
 ${brand.tagline ? `\n**${brand.tagline}**` : ''}
 
 ## Join Our Journey
 
-The ${brand.name} story isn't just ours to tell—it's a story we're writing together with everyone who believes in our vision. ${brand.vision || 'Together, we\'re building something extraordinary.'}
+The ${brand.name} story isn't just ours to tell—it's a story we're writing together with everyone who believes in our vision. ${brand.vision || 'Together, we\'re building something extraordinary that will shape the future.'}
 
-*This is just the beginning.*
-    `.trim();
+*This is just the beginning. The best chapters are yet to be written.*
+        `.trim();
 
         return {
             title,
             content,
             elements: {
-                hook: 'Origin question',
+                hook: opening,
                 challenge: challenge,
+                solution: solution,
                 mission: brand.mission,
                 values: brand.values,
                 outcome: outcome
@@ -160,24 +421,26 @@ The ${brand.name} story isn't just ours to tell—it's a story we're writing tog
     }
 
     generateProductLaunchStory(brand, style, industry) {
-        const adj = this.randomFrom(style.adjectives);
+        const adj1 = this.randomFrom(style.adjectives);
+        const adj2 = this.randomFrom(style.adjectives);
         const verb = this.randomFrom(style.verbs);
-        const challenge = this.randomFrom(industry.challenges);
+        const opening = this.randomFrom(style.openings);
+        const challenges = this.randomMultiple(industry.challenges, 2);
         const solution = this.randomFrom(industry.solutions);
-        const outcome = this.randomFrom(industry.outcomes);
+        const outcomes = this.randomMultiple(industry.outcomes, 3);
 
-        const title = `Introducing a ${adj.charAt(0).toUpperCase() + adj.slice(1)} Solution from ${brand.name}`;
+        const title = `Introducing a ${adj1.charAt(0).toUpperCase() + adj1.slice(1)} Solution from ${brand.name}`;
 
         const content = `
 ## The Challenge
 
-${brand.targetAudience || 'Today\'s market leaders'} face a critical challenge: ${challenge}. The old ways aren't working anymore. Something needs to change.
+${opening}. ${brand.targetAudience || 'Today\'s market leaders'} face critical challenges: ${challenges.join(' and ')}. The old ways aren't working anymore. Something needs to change.
 
 ## The Insight
 
 At ${brand.name}, we listened. We observed. We understood. And we realized that the answer wasn't just improvement—it was reinvention.
 
-${brand.mission ? `Guided by our mission—${brand.mission}—we set out to create something different.` : 'We set out to create something that would genuinely transform the experience.'}
+${brand.mission ? `Guided by our mission—"${brand.mission}"—we set out to create something different.` : 'We set out to create something that would genuinely transform the experience.'}
 
 ## The Solution
 
@@ -188,48 +451,55 @@ ${brand.uniqueProposition || 'This isn\'t just another offering. It\'s a fundame
 ### What Makes It Different
 
 - **Built for ${brand.targetAudience || 'those who expect more'}** — Every feature designed with your needs in mind
-- **Powered by ${adj} thinking** — Innovation that goes beyond incremental improvements  
-- **Delivering ${outcome}** — Measurable results you can count on
+- **Powered by ${adj1} thinking** — Innovation that goes beyond incremental improvements
+- **Delivering ${outcomes[0]}** — Measurable results you can count on
+- **Enabling ${outcomes[1]}** — Long-term transformation, not quick fixes
 
 ## The Impact
 
-Imagine a world where ${challenge} is no longer a barrier. Where ${brand.targetAudience || 'you'} can focus on what truly matters. That's the world we're building.
+Imagine a world where ${challenges[0]} is no longer a barrier. Where ${brand.targetAudience || 'you'} can focus on what truly matters. Where ${outcomes[2]} is the norm, not the exception.
+
+That's the world we're building.
 
 ${brand.vision || 'This is just the beginning of our journey together.'}
 
 ## Experience It Yourself
 
-Ready to ${verb} your own transformation? 
+Ready to ${verb} your own transformation?
 
-${brand.tagline ? `**${brand.tagline}**` : '**The future is here. Are you ready?**'}
-    `.trim();
+${brand.tagline ? `**${brand.tagline}**` : `**The future is here. Are you ready to embrace ${adj2} change?**`}
+        `.trim();
 
         return {
             title,
             content,
             elements: {
-                problem: challenge,
-                insight: 'Market understanding',
+                problems: challenges,
+                insight: 'Market understanding and customer listening',
                 solution: solution,
-                benefits: outcome,
+                benefits: outcomes,
                 cta: 'Experience invitation'
             }
         };
     }
 
     generateCustomerSuccessStory(brand, style, industry) {
-        const adj = this.randomFrom(style.adjectives);
+        const adj1 = this.randomFrom(style.adjectives);
+        const adj2 = this.randomFrom(style.adjectives);
         const verb = this.randomFrom(style.verbs);
+        const connector = this.randomFrom(style.connectors);
         const challenge = this.randomFrom(industry.challenges);
         const solution = this.randomFrom(industry.solutions);
-        const outcome = this.randomFrom(industry.outcomes);
+        const outcomes = this.randomMultiple(industry.outcomes, 3);
 
-        const title = `How ${brand.name} Transformed ${challenge.charAt(0).toUpperCase() + challenge.slice(1)} into ${outcome.charAt(0).toUpperCase() + outcome.slice(1)}`;
+        const title = `How ${brand.name} Transformed ${challenge.charAt(0).toUpperCase() + challenge.slice(1)} into ${outcomes[0].charAt(0).toUpperCase() + outcomes[0].slice(1)}`;
 
         const content = `
 ## The Starting Point
 
 Like many in the ${brand.industry || 'industry'}, our customer faced a familiar challenge: ${challenge}. The pressure was mounting. Traditional approaches weren't delivering results. Something had to change.
+
+They had tried other solutions, but none addressed the root cause. They needed something different—something ${adj1}.
 
 ## The Discovery
 
@@ -241,27 +511,29 @@ ${brand.mission ? `Aligned with our mission to "${brand.mission}", we knew we co
 
 Working together, we implemented ${solution}. The process was:
 
-- **Collaborative** — True partnership at every step
-- **${adj.charAt(0).toUpperCase() + adj.slice(1)}** — Approaches that challenged the status quo
+- **Collaborative** — True partnership at every step, with open communication
+- **${adj1.charAt(0).toUpperCase() + adj1.slice(1)}** — Approaches that challenged the status quo
+- **${adj2.charAt(0).toUpperCase() + adj2.slice(1)}** — Solutions tailored to specific needs
 - **Results-Focused** — Every action tied to measurable outcomes
 
 ## The Results
 
-The transformation was ${adj}. Where once there was ${challenge}, now there is ${outcome}.
+The transformation was ${adj1}. Where once there was ${challenge}, now there is ${outcomes[0]}.
 
-> "Working with ${brand.name} didn't just solve our problem—it transformed how we think about what's possible."
+> "Working with ${brand.name} didn't just solve our problem—it transformed how we think about what's possible. ${connector}, we're now positioned for long-term success."
 
 ### Key Achievements
-✓ Overcame ${challenge}  
-✓ Achieved ${outcome}  
-✓ Built foundation for continued growth
+✓ Overcame ${challenge}
+✓ Achieved ${outcomes[0]}
+✓ Enabled ${outcomes[1]}
+✓ Built foundation for ${outcomes[2]}
 
 ## What's Next
 
 This success story is just one chapter. ${brand.vision || 'Together, we continue to push boundaries and create new possibilities.'}
 
-${brand.tagline ? `**${brand.tagline}**` : '**Every challenge is an opportunity for transformation.**'}
-    `.trim();
+${brand.tagline ? `**${brand.tagline}**` : '**Every challenge is an opportunity for transformation. What\'s your story?**'}
+        `.trim();
 
         return {
             title,
@@ -270,89 +542,118 @@ ${brand.tagline ? `**${brand.tagline}**` : '**Every challenge is an opportunity 
                 customer: 'Industry leader',
                 before: challenge,
                 transformation: solution,
-                after: outcome,
+                after: outcomes,
                 future: brand.vision
             }
         };
     }
 
     generateVisionNarrative(brand, style, industry) {
-        const adj = this.randomFrom(style.adjectives);
+        const adj1 = this.randomFrom(style.adjectives);
+        const adj2 = this.randomFrom(style.adjectives);
         const verb = this.randomFrom(style.verbs);
-        const outcome = this.randomFrom(industry.outcomes);
+        const opening = this.randomFrom(style.openings);
+        const connector = this.randomFrom(style.connectors);
+        const outcomes = this.randomMultiple(industry.outcomes, 3);
 
         const title = `The Future According to ${brand.name}: A Vision for Tomorrow`;
 
         const content = `
 ## Where We Are Today
 
-${brand.name} stands at a ${adj} crossroads. ${brand.mission ? `What began as a mission to "${brand.mission}"` : 'What began as a simple idea'} has grown into something much larger—a movement.
+${brand.name} stands at a ${adj1} crossroads. ${brand.mission ? `What began as a mission to "${brand.mission}"` : 'What began as a simple idea'} has grown into something much larger—a movement.
 
 ${brand.values ? `Guided by our core values of ${brand.values}, we've built a foundation for something extraordinary.` : 'We\'ve built a foundation for something extraordinary.'}
 
+${opening}. And we're ready to lead the way forward.
+
 ## The Future We See
 
-${brand.vision || `We envision a world where ${outcome} is not the exception, but the standard. A world where every organization, every individual, has access to the tools and support they need to thrive.`}
+${brand.vision || `We envision a world where ${outcomes[0]} is not the exception, but the standard. A world where every organization, every individual, has access to the tools and support they need to thrive.`}
 
-### Our ${adj.charAt(0).toUpperCase() + adj.slice(1)} Vision
+### Our ${adj1.charAt(0).toUpperCase() + adj1.slice(1)} Vision
 
 Imagine a future where:
 
-- **Barriers become bridges** — What once held people back now propels them forward
-- **Potential becomes reality** — Every dream has a pathway to achievement
-- **Success becomes shared** — Growth that lifts everyone
+- **${outcomes[0].charAt(0).toUpperCase() + outcomes[0].slice(1)} is universal** — Not just for the few, but for everyone
+- **${outcomes[1].charAt(0).toUpperCase() + outcomes[1].slice(1)} is achievable** — Clear pathways to success for all
+- **${outcomes[2].charAt(0).toUpperCase() + outcomes[2].slice(1)} is sustainable** — Growth that lifts everyone and lasts
 
 ## How We'll Get There
 
 This vision isn't just aspiration—it's a roadmap. We're committed to:
 
-1. **Continuous Innovation** — Never settling for "good enough"
+1. **Continuous Innovation** — Never settling for "good enough," always pushing boundaries
 2. **Deep Partnership** — Growing together with ${brand.targetAudience || 'those we serve'}
-3. **Measurable Impact** — Turning vision into ${outcome}
+3. **Measurable Impact** — Turning vision into reality, one milestone at a time
+4. **${adj2.charAt(0).toUpperCase() + adj2.slice(1)} Leadership** — Setting the standard for others to follow
 
 ${brand.uniqueProposition || 'Our unique approach positions us to lead this transformation.'}
+
+## The Roadmap
+
+${connector}, we've laid out clear milestones:
+
+**Phase 1: Foundation** (Now)
+- Strengthening our core capabilities
+- Building deeper relationships
+
+**Phase 2: Expansion** (Near Future)
+- Extending our reach
+- Deepening our impact
+
+**Phase 3: Transformation** (Long-term)
+- Realizing our full vision
+- Becoming the catalyst for industry-wide change
 
 ## Your Place in This Vision
 
 The future we're building isn't ours alone—it belongs to everyone who shares our belief in what's possible.
 
-${brand.targetAudience ? `For ${brand.targetAudience}, this vision means unlimited potential.` : 'This vision means unlimited potential for all who join us.'}
+${brand.targetAudience ? `For ${brand.targetAudience}, this vision means unlimited potential and a partner committed to their success.` : 'This vision means unlimited potential for all who join us.'}
 
 ${brand.tagline ? `\n**${brand.tagline}**` : '**The best is yet to come.**'}
 
-*Will you help us write the next chapter?*
-    `.trim();
+*Will you help us write the next chapter? The future is waiting.*
+        `.trim();
 
         return {
             title,
             content,
             elements: {
-                present: 'Current foundation',
+                present: 'Current foundation and achievements',
                 vision: brand.vision,
-                roadmap: 'Strategic path',
-                invitation: 'Community building'
+                outcomes: outcomes,
+                roadmap: 'Three-phase strategic path',
+                invitation: 'Community building and partnership'
             }
         };
     }
 
     generateNarrativeArchitecture(brand, style, industry) {
         const adj = this.randomFrom(style.adjectives);
-        const challenge = this.randomFrom(industry.challenges);
+        const verb = this.randomFrom(style.verbs);
+        const connector = this.randomFrom(style.connectors);
+        const challenges = this.randomMultiple(industry.challenges, 2);
         const solution = this.randomFrom(industry.solutions);
-        const outcome = this.randomFrom(industry.outcomes);
+        const outcomes = this.randomMultiple(industry.outcomes, 3);
 
         const title = `${brand.name}: The Complete Story — Mission, Values, Vision, and Impact`;
 
         const content = `
 # The ${brand.name} Narrative
 
+*A complete narrative architecture connecting purpose, principles, proof, and promise.*
+
+---
+
 ## 🏛️ Our Foundation: The Mission
 
-Every ${adj} organization is built on a foundation of purpose. For ${brand.name}, that purpose is clear:
+Every ${adj} organization is built on a foundation of purpose. For ${brand.name}, that purpose is crystal clear:
 
-${brand.mission ? `> "${brand.mission}"` : `> "To transform ${challenge} into ${outcome} for everyone we serve."`}
+${brand.mission ? `> "${brand.mission}"` : `> "To transform ${challenges[0]} into ${outcomes[0]} for everyone we serve."`}
 
-This isn't just a statement—it's our compass. Every decision, every innovation, every interaction is guided by this core purpose.
+This isn't just a statement—it's our compass. Every decision, every innovation, every interaction is guided by this core purpose. When we face difficult choices, we return to this foundation.
 
 ---
 
@@ -362,7 +663,13 @@ Values aren't what you say—they're what you do. At ${brand.name}, our values a
 
 ${brand.values ? `**${brand.values}**` : '**Integrity** • **Innovation** • **Impact** • **Inclusion**'}
 
-These principles shape how we work, how we treat each other, and how we serve ${brand.targetAudience || 'our community'}.
+These principles shape:
+- How we work with each other
+- How we treat our partners and customers
+- How we make tough decisions
+- How we serve ${brand.targetAudience || 'our community'}
+
+${connector}, these aren't aspirational—they're operational.
 
 ---
 
@@ -370,25 +677,36 @@ These principles shape how we work, how we treat each other, and how we serve ${
 
 The true measure of any organization is the impact it creates. Here's how we've brought our mission to life:
 
-### The Challenge We Address
-${challenge.charAt(0).toUpperCase() + challenge.slice(1)} affects countless ${brand.targetAudience || 'people and organizations'}. Traditional approaches weren't working. A new solution was needed.
+### The Challenges We Address
+
+${challenges[0].charAt(0).toUpperCase() + challenges[0].slice(1)} and ${challenges[1]} affect countless ${brand.targetAudience || 'people and organizations'}. Traditional approaches weren't working. A new solution was needed.
 
 ### Our Approach
-${brand.uniqueProposition || `We developed ${solution}—a fundamentally different way to create ${outcome}.`}
+
+${brand.uniqueProposition || `We developed ${solution}—a fundamentally different way to ${verb} lasting change and achieve ${outcomes[0]}.`}
 
 ### The Transformation
-Where once there were barriers, now there are bridges. Where once there was frustration, now there is ${outcome}. These aren't just results—they're lives and organizations transformed.
+
+Where once there were barriers, now there are bridges. Where once there was frustration, now there is ${outcomes[0]}. These aren't just results—they're lives and organizations transformed.
+
+**Measurable Impact:**
+- ✓ ${outcomes[0].charAt(0).toUpperCase() + outcomes[0].slice(1)}
+- ✓ ${outcomes[1].charAt(0).toUpperCase() + outcomes[1].slice(1)}
+- ✓ ${outcomes[2].charAt(0).toUpperCase() + outcomes[2].slice(1)}
 
 ---
 
 ## 🔭 Where We're Heading: The Vision
 
-${brand.vision || `We see a future where ${outcome} is universal. Where every ${brand.targetAudience || 'person and organization'} has the tools and support to achieve their full potential.`}
+${brand.vision || `We see a future where ${outcomes[0]} is universal. Where every ${brand.targetAudience || 'person and organization'} has the tools and support to achieve their full potential.`}
 
-### The Roadmap
-1. **Now** → Building the foundation of trust and proven results
-2. **Next** → Expanding our reach and deepening our impact  
-3. **Future** → Realizing a world transformed by our collective efforts
+### The Roadmap to Tomorrow
+
+| Phase | Focus | Outcome |
+|-------|-------|---------|
+| **Now** | Building the foundation | Trust and proven results |
+| **Next** | Expanding our reach | Deeper, wider impact |
+| **Future** | Realizing the vision | Transformed industry |
 
 ---
 
@@ -396,30 +714,35 @@ ${brand.vision || `We see a future where ${outcome} is universal. Where every ${
 
 This narrative isn't complete without you. ${brand.name} is more than a company—it's a community of believers, dreamers, and doers.
 
+Whether you're a customer, a partner, or someone who shares our vision, you have a role to play in this story.
+
 ${brand.tagline ? `**${brand.tagline}**` : '**Together, we write the future.**'}
 
 ---
 
-### The Architecture at a Glance
+## 📐 The Architecture at a Glance
 
 \`\`\`
     ┌─────────────────────────────────────┐
     │           🔭 VISION                 │
-    │   ${(brand.vision || 'A transformed future').substring(0, 30)}...
+    │   ${(brand.vision || 'A transformed future for all').substring(0, 32)}...
     ├─────────────────────────────────────┤
     │         🌟 SUCCESS STORIES          │
     │   Proof that the mission works      │
+    │   Real impact, real transformation  │
     ├─────────────────────────────────────┤
     │         💎 VALUES                   │
-    │   ${(brand.values || 'Integrity • Innovation • Impact').substring(0, 30)}
+    │   ${(brand.values || 'Integrity • Innovation • Impact').substring(0, 32)}
+    │   The principles we live by         │
     ├─────────────────────────────────────┤
     │         🏛️ MISSION                  │
-    │   ${(brand.mission || 'Our core purpose').substring(0, 30)}...
+    │   ${(brand.mission || 'Our core purpose and reason').substring(0, 32)}...
+    │   The foundation of everything      │
     └─────────────────────────────────────┘
 \`\`\`
 
-*Every story we tell connects back to this architecture. Every action we take builds upon it.*
-    `.trim();
+*Every story we tell connects back to this architecture. Every action we take builds upon it. This is the ${brand.name} way.*
+        `.trim();
 
         return {
             title,
@@ -427,15 +750,12 @@ ${brand.tagline ? `**${brand.tagline}**` : '**Together, we write the future.**'}
             elements: {
                 mission: brand.mission,
                 values: brand.values,
-                success: 'Customer transformations',
+                challenges: challenges,
+                success: outcomes,
                 vision: brand.vision,
                 architecture: 'Mission → Values → Success → Vision'
             }
         };
-    }
-
-    randomFrom(array) {
-        return array[Math.floor(Math.random() * array.length)];
     }
 
     countWords(text) {

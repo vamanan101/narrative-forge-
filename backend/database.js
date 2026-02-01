@@ -1,18 +1,62 @@
 /**
- * NarrativeForge - In-Memory Database
- * Simple in-memory storage for brands, stories, and templates
+ * NarrativeForge - Persistent Database
+ * JSON file-based storage for brands, stories, and templates
+ * Data persists across server restarts without native dependencies
  */
 
+const fs = require('fs');
+const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
-// In-memory database
-const db = {
-    brands: new Map(),
-    stories: new Map(),
-    templates: new Map()
+// Database file paths
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'database.json');
+
+// Ensure data directory exists
+if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+// Default database structure
+const defaultDb = {
+    brands: {},
+    stories: {},
+    templates: {}
 };
 
-// Initialize default templates
+// Load or initialize database
+function loadDatabase() {
+    try {
+        if (fs.existsSync(DB_FILE)) {
+            const data = fs.readFileSync(DB_FILE, 'utf8');
+            return JSON.parse(data);
+        }
+    } catch (error) {
+        console.error('Error loading database, starting fresh:', error.message);
+    }
+    return { ...defaultDb };
+}
+
+// Save database to file
+function saveDatabase() {
+    try {
+        fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
+    } catch (error) {
+        console.error('Error saving database:', error.message);
+    }
+}
+
+// In-memory database with file persistence
+let db = loadDatabase();
+
+// Auto-save on changes (debounced)
+let saveTimeout = null;
+function scheduleSave() {
+    if (saveTimeout) clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveDatabase, 100);
+}
+
+// Default templates
 const defaultTemplates = [
     {
         id: 'brand-origin',
@@ -104,23 +148,26 @@ const defaultTemplates = [
     }
 ];
 
-// Initialize templates
-defaultTemplates.forEach(template => {
-    db.templates.set(template.id, template);
-});
+// Initialize templates if not present
+if (Object.keys(db.templates).length === 0) {
+    defaultTemplates.forEach(template => {
+        db.templates[template.id] = template;
+    });
+    saveDatabase();
+}
 
 // Database operations
 const Database = {
     // Brands
     brands: {
         getAll() {
-            return Array.from(db.brands.values()).sort((a, b) =>
+            return Object.values(db.brands).sort((a, b) =>
                 new Date(b.created_at) - new Date(a.created_at)
             );
         },
 
         getById(id) {
-            return db.brands.get(id) || null;
+            return db.brands[id] || null;
         },
 
         create(data) {
@@ -138,12 +185,13 @@ const Database = {
                 created_at: new Date().toISOString(),
                 updated_at: new Date().toISOString()
             };
-            db.brands.set(brand.id, brand);
+            db.brands[brand.id] = brand;
+            scheduleSave();
             return brand;
         },
 
         update(id, data) {
-            const existing = db.brands.get(id);
+            const existing = db.brands[id];
             if (!existing) return null;
 
             const updated = {
@@ -159,19 +207,23 @@ const Database = {
                 unique_proposition: data.uniqueProposition !== undefined ? data.uniqueProposition : existing.unique_proposition,
                 updated_at: new Date().toISOString()
             };
-            db.brands.set(id, updated);
+            db.brands[id] = updated;
+            scheduleSave();
             return updated;
         },
 
         delete(id) {
-            return db.brands.delete(id);
+            if (!db.brands[id]) return false;
+            delete db.brands[id];
+            scheduleSave();
+            return true;
         }
     },
 
     // Stories
     stories: {
         getAll(filters = {}) {
-            let stories = Array.from(db.stories.values());
+            let stories = Object.values(db.stories);
 
             if (filters.brandId) {
                 stories = stories.filter(s => s.brand_id === filters.brandId);
@@ -185,7 +237,7 @@ const Database = {
 
             // Add brand name
             stories = stories.map(s => {
-                const brand = db.brands.get(s.brand_id);
+                const brand = db.brands[s.brand_id];
                 return { ...s, brand_name: brand ? brand.name : null };
             });
 
@@ -193,10 +245,10 @@ const Database = {
         },
 
         getById(id) {
-            const story = db.stories.get(id);
+            const story = db.stories[id];
             if (!story) return null;
 
-            const brand = db.brands.get(story.brand_id);
+            const brand = db.brands[story.brand_id];
             return { ...story, brand_name: brand ? brand.name : null };
         },
 
@@ -214,12 +266,13 @@ const Database = {
                 created_at: new Date().toISOString(),
                 updated_at: new Date().toISOString()
             };
-            db.stories.set(story.id, story);
+            db.stories[story.id] = story;
+            scheduleSave();
             return story;
         },
 
         update(id, data) {
-            const existing = db.stories.get(id);
+            const existing = db.stories[id];
             if (!existing) return null;
 
             const wordCount = data.content
@@ -237,19 +290,23 @@ const Database = {
                 is_published: data.isPublished !== undefined ? data.isPublished : existing.is_published,
                 updated_at: new Date().toISOString()
             };
-            db.stories.set(id, updated);
+            db.stories[id] = updated;
+            scheduleSave();
             return updated;
         },
 
         delete(id) {
-            return db.stories.delete(id);
+            if (!db.stories[id]) return false;
+            delete db.stories[id];
+            scheduleSave();
+            return true;
         }
     },
 
     // Templates
     templates: {
         getAll(category = null) {
-            let templates = Array.from(db.templates.values());
+            let templates = Object.values(db.templates);
 
             if (category) {
                 templates = templates.filter(t => t.category === category);
@@ -259,14 +316,30 @@ const Database = {
         },
 
         getById(id) {
-            return db.templates.get(id) || null;
+            return db.templates[id] || null;
         },
 
         getCategories() {
             const categories = new Set();
-            db.templates.forEach(t => categories.add(t.category));
+            Object.values(db.templates).forEach(t => categories.add(t.category));
             return Array.from(categories);
         }
+    },
+
+    // Backup functionality
+    backup() {
+        const backupPath = path.join(DATA_DIR, `backup_${Date.now()}.json`);
+        fs.writeFileSync(backupPath, JSON.stringify(db, null, 2), 'utf8');
+        return backupPath;
+    },
+
+    // Get statistics
+    getStats() {
+        return {
+            brands: Object.keys(db.brands).length,
+            stories: Object.keys(db.stories).length,
+            templates: Object.keys(db.templates).length
+        };
     }
 };
 

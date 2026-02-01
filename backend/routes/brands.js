@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database');
+const { validateBrand, formatValidationError } = require('../validator');
 
 // Get all brands
 router.get('/', (req, res) => {

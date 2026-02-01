@@ -1,0 +1,264 @@
+/**
+ * NarrativeForge - Story Export Routes
+ * Export stories in various formats (Markdown, HTML, Plain Text)
+ */
+
+const express = require('express');
+const router = express.Router();
+const db = require('../database');
+
+/**
+ * Convert markdown to plain text
+ */
+function markdownToPlainText(markdown) {
+    return markdown
+        // Remove headers
+        .replace(/^#{1,6}\s+/gm, '')
+        // Remove bold/italic
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/__([^_]+)__/g, '$1')
+        .replace(/_([^_]+)_/g, '$1')
+        // Remove blockquotes
+        .replace(/^>\s+/gm, '')
+        // Remove links, keep text
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        // Remove code blocks
+        .replace(/```[\s\S]*?```/g, '')
+        .replace(/`([^`]+)`/g, '$1')
+        // Remove horizontal rules
+        .replace(/^---+$/gm, '')
+        // Clean up extra whitespace
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+}
+
+/**
+ * Convert markdown to HTML
+ */
+function markdownToHtml(markdown, title) {
+    let html = markdown
+        // Headers
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+        // Bold
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        // Italic
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        // Blockquotes
+        .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+        // Lists
+        .replace(/^- (.+)$/gm, '<li>$1</li>')
+        .replace(/^✓ (.+)$/gm, '<li class="check">✓ $1</li>')
+        // Code blocks
+        .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        // Horizontal rules
+        .replace(/^---+$/gm, '<hr>')
+        // Paragraphs
+        .replace(/\n\n/g, '</p><p>')
+        // Line breaks
+        .replace(/\n/g, '<br>');
+
+    // Wrap lists
+    html = html.replace(/(<li[^>]*>.*?<\/li>)+/g, '<ul>$&</ul>');
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --text: #1f2937;
+            --bg: #ffffff;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f9fafb;
+                --bg: #111827;
+                --muted: #9ca3af;
+                --border: #374151;
+            }
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary); }
+        h2 { font-size: 1.75rem; margin: 2rem 0 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.25rem; margin: 1.5rem 0 0.75rem; }
+        
+        p { margin-bottom: 1rem; }
+        
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--muted);
+        }
+        
+        ul { list-style: none; margin: 1rem 0; }
+        li { padding: 0.5rem 0; padding-left: 1.5rem; position: relative; }
+        li::before { content: "•"; color: var(--primary); position: absolute; left: 0; }
+        li.check::before { content: ""; }
+        
+        strong { color: var(--primary); }
+        
+        code {
+            background: var(--border);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        pre code { background: none; padding: 0; }
+        
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2rem 0;
+        }
+        
+        .meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <article>
+        <p>${html}</p>
+    </article>
+    <footer class="footer">
+        <p>Generated by NarrativeForge • ${new Date().toLocaleDateString()}</p>
+    </footer>
+</body>
+</html>`;
+}
+
+/**
+ * Export story in specified format
+ * GET /api/export/:id?format=md|txt|html
+ */
+router.get('/:id', (req, res) => {
+    try {
+        const story = db.stories.getById(req.params.id);
+
+        if (!story) {
+            return res.status(404).json({
+                success: false,
+                error: 'Story not found'
+            });
+        }
+
+        const format = (req.query.format || 'md').toLowerCase();
+        const filename = story.title.replace(/[^a-zA-Z0-9]/g, '_').substring(0, 50);
+
+        switch (format) {
+            case 'md':
+            case 'markdown':
+                res.setHeader('Content-Type', 'text/markdown');
+                res.setHeader('Content-Disposition', `attachment; filename="${filename}.md"`);
+                res.send(`# ${story.title}\n\n${story.content}\n\n---\n*Generated by NarrativeForge*`);
+                break;
+
+            case 'txt':
+            case 'text':
+                res.setHeader('Content-Type', 'text/plain');
+                res.setHeader('Content-Disposition', `attachment; filename="${filename}.txt"`);
+                const plainText = `${story.title}\n${'='.repeat(story.title.length)}\n\n${markdownToPlainText(story.content)}\n\n---\nGenerated by NarrativeForge`;
+                res.send(plainText);
+                break;
+
+            case 'html':
+                res.setHeader('Content-Type', 'text/html');
+                res.setHeader('Content-Disposition', `attachment; filename="${filename}.html"`);
+                res.send(markdownToHtml(story.content, story.title));
+                break;
+
+            case 'json':
+                res.json({
+                    success: true,
+                    data: {
+                        title: story.title,
+                        content: story.content,
+                        metadata: {
+                            type: story.story_type,
+                            tone: story.tone,
+                            wordCount: story.word_count,
+                            createdAt: story.created_at
+                        }
+                    }
+                });
+                break;
+
+            default:
+                res.status(400).json({
+                    success: false,
+                    error: `Unsupported format: ${format}. Supported formats: md, txt, html, json`
+                });
+        }
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+/**
+ * Get available export formats
+ * GET /api/export/formats
+ */
+router.get('/formats', (req, res) => {
+    res.json({
+        success: true,
+        data: {
+            formats: [
+                { id: 'md', name: 'Markdown', extension: '.md', description: 'Best for documentation and editing' },
+                { id: 'txt', name: 'Plain Text', extension: '.txt', description: 'Simple text format' },
+                { id: 'html', name: 'HTML', extension: '.html', description: 'Web-ready with styling' },
+                { id: 'json', name: 'JSON', extension: '.json', description: 'Structured data format' }
+            ]
+        }
+    });
+});
+
+module.exports = router;
